@@ -1,55 +1,79 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections
+Removed sections: N/A
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md
+- ✅ .specify/templates/spec-template.md
+- ✅ .specify/templates/tasks-template.md
+- ✅ .specify/templates/commands/*.md
+Follow-up TODOs: None
+-->
+# Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Multi-User Data Isolation
+Each user's data is completely isolated from other users. Tasks, user profiles, and associated data must only be accessible by the owning user. Cross-user data access is strictly prohibited without explicit authorization mechanisms. This ensures privacy and security in the multi-user environment.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Authentication-Driven Access Control
+All API endpoints require valid authentication tokens. Better Auth JWTs must be validated on every authenticated request. User identity from JWT must match the resource owner for any CRUD operations. Unauthorized access attempts must result in appropriate HTTP error codes (401/403).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Task Ownership and Lifecycle Management
+Tasks belong exclusively to their creator. Users can only create, read, update, and delete their own tasks. Task completion toggling follows the same ownership rules. When a user deletes their account, their tasks must be handled according to the retention policy. This ensures data integrity and proper user control.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Secure API Communication
+All backend communication must use secure authentication headers. JWT tokens must be properly validated with appropriate expiry handling. API endpoints must enforce proper authorization checks before processing requests. Error responses must not leak sensitive information about the system or other users.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Data Consistency and Integrity
+Task entities must maintain referential integrity with user accounts. All database operations must be atomic and consistent. Foreign key relationships between users and tasks must be enforced. Data validation must occur at both frontend and backend layers to prevent corruption.
 
-### [PRINCIPLE_6_NAME]
+### VI. Audit Trail and Compliance
+All user actions that modify data must be logged for audit purposes. Authentication failures and security events must be monitored. User consent for data processing must be obtained and maintained. Compliance with data protection regulations must be ensured.
 
+## Security Requirements
 
-[PRINCIPLE__DESCRIPTION]
+### Authentication & Authorization Logic
+- Better Auth issues JWT tokens upon successful login
+- JWT tokens are sent to backend via Authorization: Bearer header
+- Backend verifies JWT signature and validity before processing requests
+- User_id in URL path must match the user_id in the JWT payload
+- Authentication failures result in 401 Unauthorized responses
+- Authorization failures result in 403 Forbidden responses
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### API Security Rules
+- All authenticated endpoints require mandatory Authorization header
+- JWT token expiry must be handled gracefully with refresh mechanisms
+- 401 Unauthorized for invalid/expired tokens
+- 403 Forbidden for valid tokens without sufficient permissions
+- No cross-user data access is allowed without explicit sharing mechanisms
+- Rate limiting must be implemented to prevent abuse
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Implementation Guidelines
+- No manual coding is allowed; all development must follow Spec-Driven Development using Spec-Kit Plus
+- Specifications must be created/updated before implementation begins
+- Backend: FastAPI + SQLModel + Neon PostgreSQL
+- Frontend: Next.js 16 App Router with Better Auth integration
+- All changes must pass through proper review and testing processes
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Quality Gates
+- All API endpoints must have proper authentication and authorization
+- Database migrations must be version-controlled and tested
+- Frontend must properly handle authentication state
+- Error handling must be consistent across the application
+- Security scanning must pass before deployment
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Todo App Phase II project. All team members must comply with these principles. Any deviation requires documented justification and approval. Changes to this constitution require formal amendment procedures with proper review and approval processes.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendments must include:
+- Justification for the change
+- Impact assessment on existing codebase
+- Migration plan if applicable
+- Approval from project stakeholders
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-26 | **Last Amended**: 2026-01-26

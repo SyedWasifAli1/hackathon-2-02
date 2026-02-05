@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f0f9ff; /* Light cyan background for Arctic Frost */
+  --foreground: #082f49; /* Dark cyan for text */
+  --primary: #0891b2; /* Cyan 600 for primary actions */
+  --primary-foreground: #ffffff;
+  --secondary: #7dd3fc; /* Sky 300 for secondary elements */
+  --secondary-foreground: #082f49;
+  --accent: #0ea5e9; /* Blue 500 for accents */
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444; /* Red 500 for errors */
+  --destructive-foreground: #ffffff;
+  --border: #bae6fd; /* Sky 200 for borders */
+  --input: #bae6fd; /* Sky 200 for input borders */
+  --ring: #0ea5e9; /* Blue 500 for focus rings */
+  --radius: 0.5rem;
+  --ice-blue: #dbeafe; /* Light blue for arctic feel */
+  --steel-blue: #3b82f6; /* Blue 500 for steel effect */
+  --silver: #e2e8f0; /* Gray 200 for silver effect */
+  --crisp-white: #f8fafc; /* Gray 50 for crisp white */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ice-blue: var(--ice-blue);
+  --color-steel-blue: var(--steel-blue);
+  --color-silver: var(--silver);
+  --color-crisp-white: var(--crisp-white);
+  --font-sans: var(--font-inter);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #082f49;
+    --foreground: #f0f9ff;
+    --primary: #0ea5e9;
+    --primary-foreground: #f0f9ff;
+    --secondary: #0284c7;
+    --secondary-foreground: #f0f9ff;
+    --accent: #38bdf8;
+    --accent-foreground: #f0f9ff;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #fecaca;
+    --border: #1e40af;
+    --input: #1e40af;
+    --ring: #38bdf8;
+    --ice-blue: #1e40af;
+    --steel-blue: #3b82f6;
+    --silver: #64748b;
+    --crisp-white: #1e293b;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

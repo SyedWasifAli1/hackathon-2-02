@@ -1,0 +1,18 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "FastAPI-based backend service for the Phase II Todo application that provides authenticated CRUD operations for user tasks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.104.0",
+    "sqlmodel>=0.0.16",
+    "asyncpg>=0.29.0",
+    "pyjwt>=2.8.0",
+    "python-multipart>=0.0.6",
+    "pytest>=7.4.0",
+    "httpx>=0.25.0",
+    "uvicorn>=0.24.0",
+    "python-dotenv>=1.0.0",
+    "pydantic-settings>=2.0.0",
+]
